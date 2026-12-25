@@ -39,9 +39,10 @@ class PriceComponent:
             description=d.get("description", ""),
             valid_period=ValidPeriod.from_dict(d["validPeriod"]),
             # Dynamic components (with a url) have a null price; the price curve overlay fills it in
+            # E.ON sends {} instead of null for unused objects, so test for truthiness.
             price=(
                 Price.from_dict(d["price"])
-                if d.get("price") is not None
+                if d.get("price")
                 else Price(price_ex_vat=0.0, price_inc_vat=0.0, currency="SEK")
             ),
             recurring_periods=[
@@ -57,7 +58,7 @@ class PriceComponent:
             url=d.get("url"),
             spot_price_settings=(
                 SpotPriceSettings.from_dict(d["spotPriceSettings"])
-                if d.get("spotPriceSettings") is not None
+                if d.get("spotPriceSettings")
                 else None
             ),
             priced_period=d.get("pricedPeriod"),
