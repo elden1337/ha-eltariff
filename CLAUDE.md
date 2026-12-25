@@ -120,6 +120,7 @@ Tests live in `tests/`. The split is intentional:
 - `test_local_time.py` — local-time behavior: band boundaries, DST days, local billing calendar, restoring UTC-saved state
 - `test_price_curves.py` — `PricesResponse` parsing, price curve overlay, client URL handling
 - `test_billing_power_curve.py` — power-group price-curve components billed per kWh, not as a peak
+- `test_eon.py` — E.ON: open endpoint, and parsing of its response quirks (`{}` for unused objects, `/info` field names)
 - `test_tariff_shape.py` — tariff-shape helpers that gate entity creation
 - `test_energy_price_total_sensor.py` — "Energy price total" sensor: energy plus power-group price-curve components, single rounding, `components` attribute
 - `test_models.py` — integration smoke tests against real sample JSON (skipped if `samples/` not populated; run `scripts/dump_tariff.py` first)

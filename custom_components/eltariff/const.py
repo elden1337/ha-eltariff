@@ -47,14 +47,11 @@ KNOWN_DSOS: dict[str, dict[str, str | bool | None]] = {
     "eon_energidistribution": {
         "name": "E.ON Energidistribution AB",
         "base_url": "https://api.apps.eon.se/finance-service/api/v1/grid",
-        # Azure API Management gateway: requires a subscription key obtained from
-        # E.ON's developer portal, sent in a custom header with no scheme prefix,
-        # rather than a standard "Authorization: Bearer" token.
+        # /info and /tariffs are open. The Azure API Management header is kept for
+        # entries set up with a subscription key, which must not be sent as a
+        # standard "Authorization: Bearer" token.
         "auth_header": "Ocp-Apim-Subscription-Key",
         "auth_scheme": None,
-        # Unlike the other DSOs, /info and /tariffs require the key up front —
-        # the config flow asks for it before validating the endpoint.
-        "requires_auth": True,
     },
 }
 
